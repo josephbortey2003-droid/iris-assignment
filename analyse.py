@@ -93,7 +93,7 @@ R['iris'] = g
 D = X.copy(); D['species'] = y.map(dict(enumerate(nm))); pal = ['#3a7ca5', '#e09f3e', '#7b2d8b']
 fig, axs = plt.subplots(2, 2, figsize=(9, 6))
 for ax, c in zip(axs.ravel(), X): sns.boxplot(x='species', y=c, hue='species', data=D, ax=ax, palette=pal, legend=False); ax.set_xlabel('')
-save('iris/fig/f1.png'); fig, axs = plt.subplots(1, 2, figsize=(10, 3.8)); sns.scatterplot(x='petal length', y='petal width', hue='species', data=D, ax=axs[0], palette=pal); sns.scatterplot(x='sepal length', y='sepal width', hue='species', data=D, ax=axs[1], palette=pal); save('iris/fig/f2.png')
+save('iris/fig/f1.png'); fig, axs = plt.subplots(1, 2, figsize=(10, 3.8)); sns.scatterplot(x='petal length', y='petal width', hue='species', style='species', s=45, data=D, ax=axs[0], palette=pal); sns.scatterplot(x='sepal length', y='sepal width', hue='species', style='species', s=45, data=D, ax=axs[1], palette=pal); save('iris/fig/f2.png')
 plt.figure(figsize=(5.6, 4.2)); sns.heatmap(X.corr(), annot=True, fmt='.2f', cmap='coolwarm', center=0); save('iris/fig/f3.png')
 plt.figure(figsize=(8, 3.6)); plt.boxplot(list(acc.values()), tick_labels=list(acc)); plt.ylabel('Test accuracy over 50 splits'); save('iris/fig/f5.png')
 json.dump(R, open('results.json', 'w'), indent=1, default=float); print('done')
